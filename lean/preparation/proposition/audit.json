@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite types include the empty type and lists admit the empty word over every alphabet. The language type admits the empty set.",
+      "clause": "finite-alphabet-and-language-domain",
+      "conclusion": "The finite-language premise and arbitrary-language conclusion share the same word space and local no-gap predicate.",
+      "definitions": "A list represents a finite word and a set of lists represents a language. The property Finite on the alphabet imposes the finite alphabet convention.",
+      "dependencies": "Mathlib supplies Finite, List and Set. A finite alphabet admits a finite type model, and relabeling preserves concatenation.",
+      "hypotheses": "The alphabet carries a proof of finiteness. Finiteness of the language sets is imposed inside the premise of the implication.",
+      "nonvacuity": "A one-letter alphabet gives finite languages as well as infinite languages because words can have arbitrarily large finite lengths.",
+      "quantifiers": "The alphabet is chosen before any other quantifier. Both language quantifiers use sets of lists over that same alphabet.",
+      "scope_and_credit": "The alphabet convention comes from Hughes’s Section Two, page two, and applies throughout Problem Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both universal quantifiers include equal sets and empty sets. The finite-pair quantifier also includes pairs containing the empty word.",
+      "clause": "finite-to-arbitrary-implication",
+      "conclusion": "Lean places the unrestricted pair quantifier to the right of the outer arrow. The arrow goes from universal finite-pair closure to universal arbitrary-pair closure.",
+      "definitions": "The local noGap predicate on both sides is downward closure of the attained minimum positive insertion degrees.",
+      "dependencies": "The implication uses the local noGap and Mathlib set finiteness. Universal finite-pair closure serves as its antecedent.",
+      "hypotheses": "The antecedent covers every pair satisfying both set-finiteness conditions, encoded as two successive hypotheses in Lean.",
+      "nonvacuity": "Finite pairs exist on every alphabet. On a one-letter alphabet the consequent includes the infinite language of all words.",
+      "quantifiers": "For each finite alphabet the antecedent quantifies over every pair of finite languages and the consequent over every pair of languages on that alphabet.",
+      "scope_and_credit": "Hughes poses this implication on page ten, Problem Two, and repeats it as the first No-Gap Program item on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is allowed in every factor position and in the tail. An empty input language makes its required membership impossible.",
+      "clause": "positive-degree-insertion",
+      "conclusion": "Lean concatenates each base factor followed by its paired inserted factor, appends the final base factor and equates the result to the output.",
+      "definitions": "The second projections concatenate into the inserted language. The first projections concatenate with the tail into the base language.",
+      "dependencies": "List length, projection, flattening and append encode the factorization. Set membership uses the two given languages.",
+      "hypotheses": "The paper restricts the degree to positive integers. Each use of atDegree in the spectrum is guarded by positivity of the supplied degree.",
+      "nonvacuity": "One pair of empty factors and an empty tail give the empty output at degree one when each language contains the empty word.",
+      "quantifiers": "At a given positive degree the witness consists of exactly that many base and inserted factor pairs, followed by a final base factor.",
+      "scope_and_credit": "Hughes defines the alternating factors on page two. The inserted word belongs to the first language.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one has no smaller positive degree. Either empty language makes the spectrum empty. The positivity guard excludes zero.",
+      "clause": "shuffle-and-minimum-degree-spectrum",
+      "conclusion": "The spectrum contains exactly the attained minima of shuffle words. The positive attainment condition restricts the existential to those words.",
+      "definitions": "Attainment at a positive degree puts the word in the shuffle union. Exclusion at every smaller positive degree expresses the least membership index.",
+      "dependencies": "Natural number order and the local insertion relation encode the minimum. Positive attainment directly gives membership in the shuffle union.",
+      "hypotheses": "The witness word must be produced by the given language pair. The same sets and output are used in all smaller-degree tests.",
+      "nonvacuity": "For two languages each consisting of the empty word alone, this word attains one, which rules out any larger degree as its minimum.",
+      "quantifiers": "A spectrum element requires some output word produced at that positive degree, with every smaller positive degree excluded for that word.",
+      "scope_and_credit": "The shuffle union comes from Section Two, page two. The word minimum and its spectrum come from Section Eleven, page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty spectrum satisfies the universal closure condition. The singleton spectrum containing one satisfies it at degree one. Zero is excluded.",
+      "clause": "downward-closure-of-positive-degrees",
+      "conclusion": "Every such lower degree belongs to the spectrum of the same pair. This is the initial interval condition stated by Hughes.",
+      "definitions": "Attainment means spectrum membership through some output word whose minimum is the given degree. Each lower degree may have its own word.",
+      "dependencies": "The local relational spectrum and natural number order express the inclusive range through positivity and a weak upper inequality.",
+      "hypotheses": "The upper degree must belong to the spectrum and the proposed lower degree must lie between one and the upper degree, inclusive.",
+      "nonvacuity": "When one is attained it supplies the lower endpoint. Any attained higher degree entails a requirement for each intermediate positive degree.",
+      "quantifiers": "For every attained minimum degree, the formula quantifies over all positive natural numbers up to and including that degree.",
+      "scope_and_credit": "Hughes states positive downward closure in Conjecture One on page eight and asks about the same predicate in Problem Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e74bf9a1c8b982f5a98648b5d078f649cebb707c5e4053bfe45a536cbac01125",
+  "repository": "lean4human/L4H-20261211-205858-0C38-HughesFiniteToArbitraryInsertionDegreeNoGap",
+  "reviewer_operation": "site-review-tvOYpU4VrPl2GY8t-r9LdUj-sUmIXCDRaDukPAQkHts",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target express Charles E. Hughes’s complete Problem Two in Section Eleven, page ten. Section Two fixes the finite alphabet, language order, empty-factor convention and shuffle union. Section Eleven defines each output’s least positive insertion degree and the set of attained minima. Conjecture One supplies the inclusive positive downward-closure condition on both sides. The antecedent covers every finite pair and the consequent covers every pair over the same alphabet. The first item of the No-Gap Program restates this implication.",
+  "source_digest": "ac0b29281718c894eb1caed29beb55854332f040df3c46dc62ac6d16415f4809",
+  "target_id": "proposition"
+}

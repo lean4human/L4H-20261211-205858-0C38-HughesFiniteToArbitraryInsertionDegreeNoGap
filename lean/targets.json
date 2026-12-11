@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205858-0C38-HughesFiniteToArbitraryInsertionDegreeNoGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an arbitrary finite alphabet $\\Sigma$. Suppose the minimum positive insertion-degree spectrum is gap-free for every pair of finite languages over $\\Sigma$. Must it then be gap-free for every pair of languages over the same alphabet?\n\n$$\n\\begin{gathered}\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad\n  (|A|<\\infty\\ \\land\\ |B|<\\infty)\\ \\Longrightarrow\\ \\operatorname{NoGap}(A,B)\\Bigr]\\\\\n\\Longrightarrow\\\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad \\operatorname{NoGap}(A,B)\\Bigr].\n\\end{gathered}\n$$",
+          "title": "Hughes’s Finite-to-Arbitrary Insertion Degree No-Gap Problem",
+          "value": "The implication would reduce the arbitrary-language insertion degree conjecture over a finite alphabet to pairs of finite languages over that alphabet."
+        },
+        "zh": {
+          "statement": "任取一个有限字母表 $\\Sigma$。假设该字母表上每对有限语言的最小正插入度数谱都无间隙。是否可推出同一字母表上任意一对语言的度数谱都无间隙？\n\n$$\n\\begin{gathered}\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad\n  (|A|<\\infty\\ \\land\\ |B|<\\infty)\\ \\Longrightarrow\\ \\operatorname{NoGap}(A,B)\\Bigr]\\\\\n\\Longrightarrow\\\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad \\operatorname{NoGap}(A,B)\\Bigr].\n\\end{gathered}\n$$",
+          "title": "休斯的插入度数谱无间隙性有限到任意推广问题",
+          "value": "该蕴涵若成立，就能把给定有限字母表上任意语言的插入度数谱无间隙猜想归约到同一字母表上的有限语言对。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles E. Hughes"
+        ],
+        "locator": "Section Eleven, page ten, Problem Two, Finite-to-Arbitrary No-Gap",
+        "path": "README.md",
+        "prior_credit": "Charles E. Hughes posed the finite-to-arbitrary insertion degree question explicitly in Problem Two and listed it again as the first item of his No-Gap Program.",
+        "revision": "7854ad142f4ee177fd74734d1e4476e85dc9c01f",
+        "sha256": "ac0b29281718c894eb1caed29beb55854332f040df3c46dc62ac6d16415f4809"
+      },
+      "state": "preparing",
+      "target_digest": "8cd596f2b0b50dfbc99a2d5fa2cbcf4f9f319c38a5703833919a1beb3f202963"
+    }
+  }
 }

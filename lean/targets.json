@@ -24,6 +24,30 @@
           "value": "该蕴涵若成立，就能把给定有限字母表上任意语言的插入度数谱无间隙猜想归约到同一字母表上的有限语言对。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty factors, the empty word and empty languages are allowed. An empty input language gives an empty spectrum. Two languages each consisting only of the empty word give the singleton spectrum containing one. The alphabet can be empty.",
+        "correspondence": {
+          "conclusion": "Under the antecedent, every ordered pair of languages on the same alphabet has a downward-closed spectrum of minimum positive insertion degrees. This consequent ranges over arbitrary sets of words.",
+          "correspondence": "List pairs count the alternating base and inserted factors and a final list accounts for the extra base factor. Spectrum membership requires an output at a positive degree and excludes every smaller positive degree for that output. Both language quantifiers use the chosen finite alphabet.",
+          "definitions": "Section Two fixes a finite alphabet and defines positive-degree insertion and ordinary shuffle. Section Eleven takes the least positive degree for each shuffle word and forms the spectrum of these minima. Conjecture One states positive downward closure.",
+          "hypotheses": "Choose an arbitrary finite alphabet. The antecedent asserts downward closure for every ordered pair of finite sets of words on this alphabet. An output can use any allowed factorization and any source pair from the two languages.",
+          "reviewer": "site-review-tvOYpU4VrPl2GY8t-r9LdUj-sUmIXCDRaDukPAQkHts",
+          "scope": "The target asks the finite-to-arbitrary implication for single insertion. Hughes asks the unconditional insertion-degree conjecture in Conjecture One and the zero-based iteration-depth implication in the third item of the No-Gap Program.",
+          "source_statement": "In Section Eleven, page ten, Problem Two, Hughes asks whether No-Gap for all finite languages implies No-Gap for arbitrary languages. The first item of the No-Gap Program on page eleven repeats the question for insertion degrees."
+        },
+        "dependencies": "Mathlib supplies finite types, sets, lists, natural numbers and their operations. The insertion, spectrum and downward closure predicates are defined in the target. Hughes’s definitions and Conjecture One specify these predicates.",
+        "domains": "An alphabet is a finite type. Words are finite lists, languages are sets of words, and the degree and closure tests use positive natural numbers. Both language sets are finite in the antecedent.",
+        "evidence": {
+          "audit_sha256": "7a1294dbef4bc9c01649102600962ced9dbf07ef4e0d4e94cdb6f935b4f2b8f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e74bf9a1c8b982f5a98648b5d078f649cebb707c5e4053bfe45a536cbac01125"
+        },
+        "nonvacuity": "One pair of empty factors and an empty tail produce the empty word at degree one when that word belongs to both languages. Over a one-letter alphabet there are also infinite languages in the consequent.",
+        "preparer": "site-publication-7854ad142f4ee177fd74734d1e4476e85dc9c01f",
+        "reviewer": "site-review-tvOYpU4VrPl2GY8t-r9LdUj-sUmIXCDRaDukPAQkHts",
+        "source_sha256": "ac0b29281718c894eb1caed29beb55854332f040df3c46dc62ac6d16415f4809",
+        "target_digest": "8cd596f2b0b50dfbc99a2d5fa2cbcf4f9f319c38a5703833919a1beb3f202963"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "7854ad142f4ee177fd74734d1e4476e85dc9c01f",
         "sha256": "ac0b29281718c894eb1caed29beb55854332f040df3c46dc62ac6d16415f4809"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8cd596f2b0b50dfbc99a2d5fa2cbcf4f9f319c38a5703833919a1beb3f202963"
     }
   }

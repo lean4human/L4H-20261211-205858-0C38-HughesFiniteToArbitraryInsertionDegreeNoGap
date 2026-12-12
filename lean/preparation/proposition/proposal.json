@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an arbitrary finite alphabet $\\Sigma$. Suppose the minimum positive insertion-degree spectrum is gap-free for every pair of finite languages over $\\Sigma$. Must it then be gap-free for every pair of languages over the same alphabet?",
+      "id": "finite-alphabet-and-language-domain",
+      "lean_fragment": "  ∀ (alphabet : Type) (_finiteAlphabet : Finite alphabet),\n    let atDegree : Set (List alphabet) → Set (List alphabet) → Nat → List alphabet → Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad\n  (|A|<\\infty\\ \\land\\ |B|<\\infty)\\ \\Longrightarrow\\ \\operatorname{NoGap}(A,B)\\Bigr]\\\\\n\\Longrightarrow\\\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad \\operatorname{NoGap}(A,B)\\Bigr].\n\\end{gathered}\n$$",
+      "id": "finite-to-arbitrary-implication",
+      "lean_fragment": "    (∀ A B : Set (List alphabet), A.Finite → B.Finite → noGap A B) →\n      ∀ A B : Set (List alphabet), noGap A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A language is any subset of $\\Sigma^*$, the set of finite words, including the empty word. For a positive integer $k$, define insertion of degree $k$ by\n\n$$\n\\begin{aligned}\n\\operatorname{Ins}_k(A,B)=\\{\\, &x_1y_1x_2y_2\\cdots x_ky_kx_{k+1} \\mid\n y_1\\cdots y_k\\in A,\\quad x_1\\cdots x_{k+1}\\in B,\\\\\n &x_1,\\ldots,x_{k+1},y_1,\\ldots,y_k\\in\\Sigma^*\\,\\}.\n\\end{aligned}\n$$\n\nEach factor may be empty. The shuffle of $A$ and $B$ is $\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(A,B)$. For each word $w$ in this shuffle, take the minimum over all positive degrees that produce $w$ from $A$ and $B$.",
+      "id": "positive-degree-insertion",
+      "lean_fragment": "    let atDegree : Set (List alphabet) → Set (List alphabet) → Nat → List alphabet → Prop :=\n      fun A B k w =>\n        ∃ (pieces : List (List alphabet × List alphabet)) (tail : List alphabet),\n          pieces.length = k ∧\n          (pieces.map Prod.snd).flatten ∈ A ∧\n          ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n          (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each factor may be empty. The shuffle of $A$ and $B$ is $\\bigcup_{k\\ge 1}\\operatorname{Ins}_k(A,B)$. For each word $w$ in this shuffle, take the minimum over all positive degrees that produce $w$ from $A$ and $B$.\n\n$$\nd_{A,B}(w)=\\min\\{k\\in\\mathbb N\\mid k\\ge1,\\ w\\in\\operatorname{Ins}_k(A,B)\\},\\qquad\nD(A,B)=\\{d_{A,B}(w)\\mid w\\in \\bigcup_{k\\ge 1}\\operatorname{Ins}_k(A,B)\\}.\n$$",
+      "id": "shuffle-and-minimum-degree-spectrum",
+      "lean_fragment": "    let spectrum : Set (List alphabet) → Set (List alphabet) → Nat → Prop :=\n      fun A B r =>\n        0 < r ∧ ∃ w : List alphabet,\n          atDegree A B r w ∧\n          ∀ k : Nat, 0 < k → k < r → ¬ atDegree A B k w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spectrum is gap-free when it contains every positive integer up to each of its elements.\n\n$$\n\\operatorname{NoGap}(A,B)\n\\quad\\Longleftrightarrow\\quad\n\\forall r\\in D(A,B),\\ \\forall q\\in\\mathbb{N},\\\n1\\le q\\le r\\ \\Longrightarrow\\ q\\in D(A,B).\n$$",
+      "id": "downward-closure-of-positive-degrees",
+      "lean_fragment": "    let noGap : Set (List alphabet) → Set (List alphabet) → Prop :=\n      fun A B =>\n        ∀ r : Nat, spectrum A B r →\n          ∀ q : Nat, 0 < q → q ≤ r → spectrum A B q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c931a3899fa53a4e35db18c00a62b8e66b5ba211",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer would reduce the insertion-degree no-gap conjecture over a finite alphabet to pairs of finite languages over that alphabet. A negative answer would give a finite alphabet with the finite-pair property and a language pair whose spectrum has a gap.",
+      "credit": "Charles E. Hughes publicly posed this question in Section Eleven, Problem Two of his first arXiv version. He restated it as the first item of the No-Gap Program in Section Fourteen. The paper acknowledges AI-assisted discussions that initiated the formulation and investigation of the insertion-degree spectrum and no-gap questions.",
+      "motivation": "A fixed output word only uses source words whose lengths sum to its own length. Over a finite alphabet, this determines its least positive insertion degree from finitely many words. A missing degree must be absent from the spectrum of the entire language pair.",
+      "statement": "Fix an arbitrary finite alphabet $\\Sigma$. Suppose the minimum positive insertion-degree spectrum is gap-free for every pair of finite languages over $\\Sigma$. Must it then be gap-free for every pair of languages over the same alphabet?\n\n$$\n\\begin{gathered}\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad\n  (|A|<\\infty\\ \\land\\ |B|<\\infty)\\ \\Longrightarrow\\ \\operatorname{NoGap}(A,B)\\Bigr]\\\\\n\\Longrightarrow\\\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad \\operatorname{NoGap}(A,B)\\Bigr].\n\\end{gathered}\n$$",
+      "title": "Hughes’s Finite-to-Arbitrary Insertion Degree No-Gap Problem"
+    },
+    "zh": {
+      "contribution": "若蕴涵成立，同一有限字母表上任意语言对的插入度数谱无间隙猜想便可归约为有限语言对的情形。若蕴涵失败，则存在一个有限字母表，其上每对有限语言的谱都无间隙，但有一对语言的谱存在缺口。",
+      "credit": "查尔斯·E·休斯在其论文的 arXiv 第一版第十一节问题二公开提出此问，并在第十四节无间隙研究计划第一项重述。论文致谢说明，关于插入度数谱与无间隙问题的表述和研究由人工智能辅助讨论开启。",
+      "motivation": "两个来源词的长度之和等于输出词的长度。在有限字母表上，给定输出词的最小正插入度数因此由有限个词决定。某一度数缺失则要求整对语言的交错中没有任何输出词以该度数为最小值。",
+      "statement": "任取一个有限字母表 $\\Sigma$。假设该字母表上每对有限语言的最小正插入度数谱都无间隙。是否可推出同一字母表上任意一对语言的度数谱都无间隙？\n\n$$\n\\begin{gathered}\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad\n  (|A|<\\infty\\ \\land\\ |B|<\\infty)\\ \\Longrightarrow\\ \\operatorname{NoGap}(A,B)\\Bigr]\\\\\n\\Longrightarrow\\\n\\Bigl[\\forall A,B\\subseteq\\Sigma^*,\\quad \\operatorname{NoGap}(A,B)\\Bigr].\n\\end{gathered}\n$$",
+      "title": "休斯的插入度数谱无间隙性有限到任意推广问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205858-0C38-HughesFiniteToArbitraryInsertionDegreeNoGap",
+  "review_scope": {
+    "boundary_cases": "Empty factors, the empty word and empty languages are allowed. An empty input language gives an empty spectrum. Two languages each consisting only of the empty word give the singleton spectrum containing one. The alphabet can be empty.",
+    "correspondence": {
+      "conclusion": "Under the antecedent, every ordered pair of languages on the same alphabet has a downward-closed spectrum of minimum positive insertion degrees. This consequent ranges over arbitrary sets of words.",
+      "correspondence": "List pairs count the alternating base and inserted factors and a final list accounts for the extra base factor. Spectrum membership requires an output at a positive degree and excludes every smaller positive degree for that output. Both language quantifiers use the chosen finite alphabet.",
+      "definitions": "Section Two fixes a finite alphabet and defines positive-degree insertion and ordinary shuffle. Section Eleven takes the least positive degree for each shuffle word and forms the spectrum of these minima. Conjecture One states positive downward closure.",
+      "hypotheses": "Choose an arbitrary finite alphabet. The antecedent asserts downward closure for every ordered pair of finite sets of words on this alphabet. An output can use any allowed factorization and any source pair from the two languages.",
+      "reviewer": "site-review-1LdrvV6r1-8miscyLthYuwmGppfnhScaQVD8sgmjlOs",
+      "scope": "The target asks whether universal finite-pair no-gap implies universal arbitrary-pair no-gap for single insertion on each finite alphabet. Conjecture One asks for unconditional no-gap. The third item of the No-Gap Program concerns the spectrum of minimum iteration stages counted from zero.",
+      "source_statement": "Hughes asks in Problem Two on page ten, “If the No-Gap Conjecture holds for all finite languages, does it follow that it holds for arbitrary languages?” Section Eleven defines this conjecture using the spectrum of minimum positive insertion degrees. The first item of the No-Gap Program on page eleven expressly restates this question for insertion degrees."
+    },
+    "dependencies": "Mathlib supplies finite types, sets, lists, natural numbers and their operations. The insertion, spectrum and downward closure predicates are defined in the target. Hughes’s definitions and Conjecture One specify these predicates.",
+    "domains": "An alphabet is a finite type. Words are finite lists, languages are sets of words, and the degree and closure tests use positive natural numbers. Both language sets are finite in the antecedent.",
+    "nonvacuity": "One pair of empty factors and an empty tail produce the empty word at degree one when that word belongs to both languages. Over a one-letter alphabet there are also infinite languages in the consequent.",
+    "preparer": "site-publication-c931a3899fa53a4e35db18c00a62b8e66b5ba211",
+    "reviewer": "site-review-1LdrvV6r1-8miscyLthYuwmGppfnhScaQVD8sgmjlOs",
+    "source_sha256": "136dfc96ec4f565441111490e5d129faac805dc81595cf05e6327a851aa02a30",
+    "target_digest": "f9198aea6fdabe25590fa86431c5d69da7eab05658a0963211ed14f4c3db9e04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Hughes"
+    ],
+    "locator": "Section Eleven, page ten, Problem Two, Finite-to-Arbitrary No-Gap",
+    "path": "README.md",
+    "prior_credit": "Charles E. Hughes posed the finite-to-arbitrary insertion degree question explicitly in Problem Two and listed it again as the first item of his No-Gap Program.",
+    "revision": "c931a3899fa53a4e35db18c00a62b8e66b5ba211",
+    "sha256": "136dfc96ec4f565441111490e5d129faac805dc81595cf05e6327a851aa02a30"
+  },
+  "source_digest": "136dfc96ec4f565441111490e5d129faac805dc81595cf05e6327a851aa02a30",
+  "sources": {
+    "README.md": {
+      "sha256": "136dfc96ec4f565441111490e5d129faac805dc81595cf05e6327a851aa02a30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (alphabet : Type) (_finiteAlphabet : Finite alphabet),\n    let atDegree : Set (List alphabet) → Set (List alphabet) → Nat → List alphabet → Prop :=\n      fun A B k w =>\n        ∃ (pieces : List (List alphabet × List alphabet)) (tail : List alphabet),\n          pieces.length = k ∧\n          (pieces.map Prod.snd).flatten ∈ A ∧\n          ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n          (pieces.map (fun piece => piece.1 ++ piece.2)).flatten ++ tail = w\n    let spectrum : Set (List alphabet) → Set (List alphabet) → Nat → Prop :=\n      fun A B r =>\n        0 < r ∧ ∃ w : List alphabet,\n          atDegree A B r w ∧\n          ∀ k : Nat, 0 < k → k < r → ¬ atDegree A B k w\n    let noGap : Set (List alphabet) → Set (List alphabet) → Prop :=\n      fun A B =>\n        ∀ r : Nat, spectrum A B r →\n          ∀ q : Nat, 0 < q → q ≤ r → spectrum A B q\n    (∀ A B : Set (List alphabet), A.Finite → B.Finite → noGap A B) →\n      ∀ A B : Set (List alphabet), noGap A B\n",
+    "state": "preparing",
+    "target_digest": "f9198aea6fdabe25590fa86431c5d69da7eab05658a0963211ed14f4c3db9e04"
+  },
+  "target_id": "proposition"
+}

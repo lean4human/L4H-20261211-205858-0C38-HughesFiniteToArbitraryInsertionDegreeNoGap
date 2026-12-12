@@ -45,6 +45,29 @@ $$
 1\le q\le r\ \Longrightarrow\ q\in D(A,B).
 $$
 
+## Source attribution
+
+Authors: Charles E. Hughes
+
+Location: Section Eleven, page ten, Problem Two, Finite-to-Arbitrary No-Gap
+
+Charles E. Hughes posed the finite-to-arbitrary insertion degree question explicitly in Problem Two and listed it again as the first item of his No-Gap Program.
+
+Previous manuscript commit: `7854ad142f4ee177fd74734d1e4476e85dc9c01f`
+
+## 中文题面
+
+任取一个有限字母表 $\Sigma$。假设该字母表上每对有限语言的最小正插入度数谱都无间隙。是否可推出同一字母表上任意一对语言的度数谱都无间隙？
+
+$$
+\begin{gathered}
+\Bigl[\forall A,B\subseteq\Sigma^*,\quad
+  (|A|<\infty\ \land\ |B|<\infty)\ \Longrightarrow\ \operatorname{NoGap}(A,B)\Bigr]\\
+\Longrightarrow\
+\Bigl[\forall A,B\subseteq\Sigma^*,\quad \operatorname{NoGap}(A,B)\Bigr].
+\end{gathered}
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

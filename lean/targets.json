@@ -31,11 +31,11 @@
         "locator": "Section Eleven, page ten, Problem Two, Finite-to-Arbitrary No-Gap",
         "path": "README.md",
         "prior_credit": "Charles E. Hughes posed the finite-to-arbitrary insertion degree question explicitly in Problem Two and listed it again as the first item of his No-Gap Program.",
-        "revision": "7854ad142f4ee177fd74734d1e4476e85dc9c01f",
-        "sha256": "ac0b29281718c894eb1caed29beb55854332f040df3c46dc62ac6d16415f4809"
+        "revision": "c931a3899fa53a4e35db18c00a62b8e66b5ba211",
+        "sha256": "136dfc96ec4f565441111490e5d129faac805dc81595cf05e6327a851aa02a30"
       },
       "state": "preparing",
-      "target_digest": "8cd596f2b0b50dfbc99a2d5fa2cbcf4f9f319c38a5703833919a1beb3f202963"
+      "target_digest": "f9198aea6fdabe25590fa86431c5d69da7eab05658a0963211ed14f4c3db9e04"
     }
   }
 }
